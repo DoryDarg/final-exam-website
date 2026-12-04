@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>사진관 - 박주환</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script src="js/jquery.masonry.min.js"></script>
+    <script src="js/jquery.imagesloaded.min.js"></script>
+
+
+</head>
+<body class="gallery-page">
+
+    <!-- 상단 -->
+    <header>
+        <h1>
+            <a href="main.html">Home</a>
+        </h1>
+    </header>
+
+    <main>
+
+        <h1>사진관</h1>
+        <p>제가 직접 촬영한 사진들을 전시하는 공간입니다.</p>
+
+        <!-- 사진 정렬 -->
+        <section>
+            <h2>사진 정렬</h2>
+
+            <label for="sort">정렬 기준:</label>
+
+            <select id="sort" onchange="sortPhotos()">
+                <option value="new">최신순</option>
+                <option value="old">오래된 순</option>
+            </select>
+        </section>
+
+        <!-- 사진 갤러리 -->
+        <section>
+            <h2>Photo Gallery</h2>
+
+            <div id="gallery">
+
+                <figure>
+                    <img src="images/마들렌.png"
+                         alt="카페 사진"
+                         width="250"
+                         onclick="showPhoto(this)">
+                    <figcaption>
+                        <p>마들렌</p>
+                        <p>촬영일: 2026.03.17</p>
+                    </figcaption>
+                </figure>
+
+                <figure>
+                    <img src="images/레드벨벳.png"
+                         alt="카페 사진"
+                         width="250"
+                         onclick="showPhoto(this)">
+                    <figcaption>
+                        <p>레드벨벳</p>
+                        <p>촬영일: 2024.06.16</p>
+                    </figcaption>
+                </figure>
+
+                <figure>
+                    <img src="images/아이거뭐더라맛있었는데.png"
+                         alt="카페 사진"
+                         width="250"
+                         onclick="showPhoto(this)">
+                    <figcaption>
+                        <p>오믈렛</p>
+                        <p>촬영일: 2026.03.04</p>
+                    </figcaption>
+                </figure>
+
+                <figure>
+                    <img src="images/단풍에눈.png"
+                         alt="자연 사진"
+                         width="250"
+                         onclick="showPhoto(this)">
+                    <figcaption>
+                        <p>단풍사이</p>
+                        <p>촬영일: 2024.11.27</p>
+                    </figcaption>
+                </figure>
+
+                <figure>
+                    <img src="images/강물.png"
+                         alt="자연 사진"
+                         width="250"
+                         onclick="showPhoto(this)">
+                    <figcaption>
+                        <p>강물</p>
+                        <p>촬영일: 2026.01.15</p>
+                    </figcaption>
+                </figure>
+
+                <figure>
+                    <img src="images/시티.png"
+                         alt="거리 사진"
+                         width="250"
+                         onclick="showPhoto(this)">
+                    <figcaption>
+                        <p>빌딩</p>
+                        <p>촬영일: 2025.02.05</p>
+                    </figcaption>
+                </figure>
+
+                <figure>
+                    <img src="images/성.png"
+                         alt="거리 사진"
+                         width="250"
+                         onclick="showPhoto(this)">
+                    <figcaption>
+                        <p>성</p>
+                        <p>촬영일: 2026.01.12</p>
+                    </figcaption>
+                </figure>
+
+                <figure>
+                    <img src="images/성2.png"
+                         alt="거리 사진"
+                         width="250"
+                         onclick="showPhoto(this)">
+                    <figcaption>
+                        <p>성</p>
+                        <p>촬영일: 2023.10.26</p>
+                    </figcaption>
+                </figure>
+
+                <figure>
+                    <img src="images/시골집.png"
+                         alt="거리 사진"
+                         width="250"
+                         onclick="showPhoto(this)">
+                    <figcaption>
+                        <p>시골집</p>
+                        <p>촬영일: 2026.01.12</p>
+                    </figcaption>
+                </figure>
+
+                <figure>
+                    <img src="images/아쿠아리움.png"
+                         alt="아쿠아리움 사진"
+                         width="250"
+                         onclick="showPhoto(this)">
+                    <figcaption>
+                        <p>아쿠아리움</p>
+                        <p>촬영일: 2025.02.06</p>
+                    </figcaption>
+                </figure>
+
+                <figure>
+                    <img src="images/개구리.png"
+                         alt="개구리 사진"
+                         width="250"
+                         onclick="showPhoto(this)">
+                    <figcaption>
+                        <p>피곤한 개구리</p>
+                        <p>촬영일: 2025.07.15</p>
+                    </figcaption>
+                </figure>
+
+                <figure>
+                    <img src="images/디스토피아.png"
+                         alt="버려진 건물 사진"
+                         width="250"
+                         onclick="showPhoto(this)">
+                    <figcaption>
+                        <p>버려진 건물 위 자연</p>
+                        <p>촬영일: 2024.07.27</p>
+                    </figcaption>
+                </figure>
+
+                <figure>
+                    <img src="images/들어가면공포영화피해자1될만한곳.png"
+                         alt="버려진 건물 사진"
+                         width="250"
+                         onclick="showPhoto(this)">
+                    <figcaption>
+                        <p>풀숲사이</p>
+                        <p>촬영일: 2026.01.16</p>
+                    </figcaption>
+                </figure>
+
+
+            </div>
+        </section>
+
+        <div id="darken-background">
+            <div id="lightbox">
+                <h2 id="photoTitle">사진</h2>
+
+                <div class="photo-container">
+                    <div class="photo-overlay"></div>
+                    <img id="bigPhoto" src="" alt="확대된 사진">
+                </div>
+
+                <p id="photoDate"></p>
+                <button id="closePhotoButton" type="button">닫기</button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- 하단 -->
+    <footer>
+        <a href="index.html">메인으로 돌아가기</a>   <!-- 없애던가 위로 통합하던가 아님 따라다니게 하던가 -->
+    </footer>
+
+
+    <script>
+        // 사진을 클릭하면 제목, 촬영일, 이미지를 라이트박스에 표시
+        function showPhoto(photo) {
+            let caption = photo.parentElement.querySelectorAll("figcaption p");
+
+            document.getElementById("bigPhoto").src = photo.src;
+            document.getElementById("photoTitle").textContent = caption[0].textContent;
+            document.getElementById("photoDate").textContent = caption[1].textContent;
+
+            resetPhotoEffect();
+            showLightBox();
+        }
+
+        // 14장의 라이트박스 열기 기능
+        function showLightBox() {
+            $("#darken-background").show();
+            $("#darken-background").css("top", 0);
+
+            // 확대된 사진을 보는 동안 배경 페이지 스크롤 방지
+            $("body").css("overflow", "hidden");
+        }
+
+        // 14장의 라이트박스 닫기 기능
+        function hideLightBox() {
+            $("#darken-background").hide();
+
+            // 라이트박스를 닫으면 배경 페이지 스크롤 복구
+            $("body").css("overflow", "");
+
+            resetPhotoEffect();
+        }
+
+        // figcaption 안의 촬영일 텍스트에서 날짜 추출
+        // AI의 도움을 가장 많이 받은 코드111
+        function getPhotoDate(figure) {
+            let dateText = figure.querySelectorAll("figcaption p")[1].textContent;
+            let match = dateText.match(/(\d{4})[.\/-](\d{1,2})[.\/-](\d{1,2})/);
+
+            if (!match) return new Date(0);
+
+            return new Date(
+                Number(match[1]),
+                Number(match[2]) - 1,
+                Number(match[3])
+            );
+        }
+
+        // 사진 날짜순 정렬
+        // AI의 도움을 가장 많이 받은 코드222
+        function sortPhotos() {
+            let gallery = document.getElementById("gallery");
+            let photos = Array.from(gallery.querySelectorAll("figure"));
+            let sortType = document.getElementById("sort").value;
+
+            photos.sort(function(a, b) {
+                let dateA = getPhotoDate(a);
+                let dateB = getPhotoDate(b);
+
+                return sortType === "new" ? dateB - dateA : dateA - dateB;
+            });
+
+            photos.forEach(function(photo) {
+                gallery.appendChild(photo);
+            });
+
+            // 사진 순서를 바꾼 뒤 Masonry 배치도 다시 계산
+            if ($(gallery).data("masonry")) {
+                $(gallery).masonry("reloadItems");
+                $(gallery).masonry("layout");
+            }
+        }
+        
+        // https://youtu.be/YDCCauu4lIk?si=ed57TAzAdTC5aQX3 참고 영상
+        // 확대된 사진에 마우스를 움직이면 기울어지는 효과
+        let photoContainer = document.querySelector(".photo-container");
+        let photoOverlay = document.querySelector(".photo-overlay");
+
+        photoContainer.addEventListener("mousemove", function(e) {
+            if ($("#darken-background").is(":hidden")) return;
+
+            let rect = photoContainer.getBoundingClientRect();
+            let x = e.clientX - rect.left;
+            let y = e.clientY - rect.top;
+
+            // 참고 영상의 사진 크기는 200px, 310px 하지만 여기서는 사진을 확대한 다음 움직임을 추가하기 때문에 확대된 크기만큼 곱하기 진행
+            let scaledX = x * 220 / rect.width;
+            let scaledY = y * 310 / rect.height;
+
+            let rotateY = -1 / 5 * scaledX + 20;
+            let rotateX = 4 / 30 * scaledY - 20;
+
+            photoOverlay.style.backgroundPosition =
+                (scaledX / 5 + scaledY / 5) + "%";
+            photoOverlay.style.filter =
+                "opacity(" + Math.min(scaledX / 200, 1) + ") brightness(1.2)";
+
+            photoContainer.style.transform =
+                "perspective(350px) rotateX(" + rotateX +
+                "deg) rotateY(" + rotateY + "deg)";
+        });
+
+        // 마우스가 사진에서 벗어나면 원래 상태로 복구
+        photoContainer.addEventListener("mouseout", function() {
+            resetPhotoEffect();
+        });
+
+        function resetPhotoEffect() {
+            photoOverlay.style.filter = "opacity(0)";
+            photoContainer.style.transform =
+                "perspective(350px) rotateY(0deg) rotateX(0deg)";
+        }
+    </script>
+
+    <style>
+        .photo-container {
+            position: relative;
+            display: inline-block;
+            max-width: 800px;
+            max-height: 600px;
+            transition: transform 0.1s;
+            transform-style: preserve-3d;
+        }
+
+        #bigPhoto {
+            display: block;
+            max-width: 800px;
+            max-height: 600px;
+            width: auto;
+            height: auto;
+        }
+
+        /* 사진 위의 두 줄짜리 오버레이 */
+        .photo-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background: linear-gradient(
+                105deg,
+                transparent 40%,
+                rgb(2, 24, 83) 45%,
+                rgba(132, 50, 255, 0.6) 50%,
+                transparent 54%
+            );
+            filter: brightness(1.1) opacity(0);
+            mix-blend-mode: color-dodge;
+            background-size: 150% 150%;
+            background-position: 100%;
+            transition: all 0.1s;
+        }
+
+        #lightbox {
+            max-height: 800px;
+        }
+    </style>
+
+    <script>
+        $(document).ready(function() {
+            // dialoㅎ 밖을 클릭하면 닫기
+            $("#darken-background").click(function() {
+                hideLightBox();
+            });
+
+            // dialog 내부 영역을 클릭해도 닫히지 않도록 설정
+            $("#lightbox").click(function(event) {
+                event.stopPropagation();
+            });
+
+            // 닫기 버튼을 누르면 닫기
+            $("#closePhotoButton").click(function() {
+                hideLightBox();
+            });
+        });
+    </script>
+
+    <script>
+        // 모든 사진로드시킨 다음 배치
+        // 안하면 사진이 한줄씩 뜸
+        $(document).ready(function() {
+            $("#gallery").imagesLoaded(function() {
+                $("#gallery").masonry({
+                    itemSelector: "figure",
+                    columnWidth: 270,
+                    isAnimated: true
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
