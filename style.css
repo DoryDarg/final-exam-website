@@ -125,8 +125,10 @@ p, li {
 
 .home-page main > section:nth-child(2) img {
     display: inline-block;
-    width: 480px;
-    height: 260px;
+    width: 90%;
+    max-width: 1000px;
+    height: auto;
+    margin: 30px auto;
     margin: 22px 10px 0 0;
     object-fit: cover;
     background: #777e98;
@@ -507,7 +509,7 @@ p, li {
 }
 
 .recommend-page h1 {
-    font-size: 40px;
+    font-size: 40px;        /* 공통의 h1의 폰트 크기와 같은데 왜 recommend.html의 Home크기가 다른지 모르겠음*/
 }
 
 .recommend-page input {

@@ -4,6 +4,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>사진관 - 박주환</title>
     <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Stylish&display=swap" rel="stylesheet">
 
     <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
     <script src="js/jquery.masonry.min.js"></script>
@@ -43,7 +44,7 @@
 
             <div id="gallery">
 
-                <figure>
+                <figure class="photo" date="2026-03-17" title="마들렌">
                     <img src="images/마들렌.png"
                          alt="카페 사진"
                          width="250"
@@ -54,7 +55,7 @@
                     </figcaption>
                 </figure>
 
-                <figure>
+                <figure class="photo" date="2024-06-16" title="레드벨벳">
                     <img src="images/레드벨벳.png"
                          alt="카페 사진"
                          width="250"
@@ -65,7 +66,7 @@
                     </figcaption>
                 </figure>
 
-                <figure>
+                <figure class="photo" date="2026-03-04" title="오믈렛">
                     <img src="images/아이거뭐더라맛있었는데.png"
                          alt="카페 사진"
                          width="250"
@@ -76,7 +77,7 @@
                     </figcaption>
                 </figure>
 
-                <figure>
+                <figure class="photo" date="2024-11-27" title="단풍사이">
                     <img src="images/단풍에눈.png"
                          alt="자연 사진"
                          width="250"
@@ -87,7 +88,7 @@
                     </figcaption>
                 </figure>
 
-                <figure>
+                <figure class="photo" date="2026-01-15" title="강물">
                     <img src="images/강물.png"
                          alt="자연 사진"
                          width="250"
@@ -98,7 +99,7 @@
                     </figcaption>
                 </figure>
 
-                <figure>
+                <figure class="photo" date="2025-02-05" title="빌딩">
                     <img src="images/시티.png"
                          alt="거리 사진"
                          width="250"
@@ -109,7 +110,7 @@
                     </figcaption>
                 </figure>
 
-                <figure>
+                <figure class="photo" date="2026-01-12" title="성">
                     <img src="images/성.png"
                          alt="거리 사진"
                          width="250"
@@ -120,7 +121,7 @@
                     </figcaption>
                 </figure>
 
-                <figure>
+                <figure class="photo" date="2023-10-26" title="성">
                     <img src="images/성2.png"
                          alt="거리 사진"
                          width="250"
@@ -131,7 +132,7 @@
                     </figcaption>
                 </figure>
 
-                <figure>
+                <figure class="photo" date="2026-01-12" title="시골집">
                     <img src="images/시골집.png"
                          alt="거리 사진"
                          width="250"
@@ -142,7 +143,7 @@
                     </figcaption>
                 </figure>
 
-                <figure>
+                <figure class="photo" date="2025-02-06" title="아쿠아리움">
                     <img src="images/아쿠아리움.png"
                          alt="아쿠아리움 사진"
                          width="250"
@@ -153,7 +154,7 @@
                     </figcaption>
                 </figure>
 
-                <figure>
+                <figure class="photo" date="2025-07-15" title="피곤한 개구리">
                     <img src="images/개구리.png"
                          alt="개구리 사진"
                          width="250"
@@ -164,7 +165,7 @@
                     </figcaption>
                 </figure>
 
-                <figure>
+                <figure class="photo" date="2024-07-27" title="버려진 건물 위 자연">
                     <img src="images/디스토피아.png"
                          alt="버려진 건물 사진"
                          width="250"
@@ -175,7 +176,7 @@
                     </figcaption>
                 </figure>
 
-                <figure>
+                <figure class="photo" date="2026-01-16" title="풀숲사이">
                     <img src="images/들어가면공포영화피해자1될만한곳.png"
                          alt="버려진 건물 사진"
                          width="250"
@@ -208,18 +209,19 @@
 
     <!-- 하단 -->
     <footer>
-        <a href="index.html">메인으로 돌아가기</a>   <!-- 없애던가 위로 통합하던가 아님 따라다니게 하던가 -->
+        <p>무엇을 찍을 것인가가 아니라 무엇을 어떻게 찍을 것인가가 중요하다</p>
+        <p>- DOROTHEA LANGE -</p>
     </footer>
 
 
     <script>
         // 사진을 클릭하면 제목, 촬영일, 이미지를 라이트박스에 표시
         function showPhoto(photo) {
-            let caption = photo.parentElement.querySelectorAll("figcaption p");
+            let photoBox = photo.parentElement;
 
             document.getElementById("bigPhoto").src = photo.src;
-            document.getElementById("photoTitle").textContent = caption[0].textContent;
-            document.getElementById("photoDate").textContent = caption[1].textContent;
+            document.getElementById("photoTitle").textContent = photoBox.getAttribute("title");
+            document.getElementById("photoDate").textContent = "촬영일: " + photoBox.getAttribute("date");
 
             resetPhotoEffect();
             showLightBox();
@@ -244,46 +246,31 @@
             resetPhotoEffect();
         }
 
-        // figcaption 안의 촬영일 텍스트에서 날짜 추출
-        // AI의 도움을 가장 많이 받은 코드111
-        function getPhotoDate(figure) {
-            let dateText = figure.querySelectorAll("figcaption p")[1].textContent;
-            let match = dateText.match(/(\d{4})[.\/-](\d{1,2})[.\/-](\d{1,2})/);
-
-            if (!match) return new Date(0);
-
-            return new Date(
-                Number(match[1]),
-                Number(match[2]) - 1,
-                Number(match[3])
-            );
-        }
-
         // 사진 날짜순 정렬
-        // AI의 도움을 가장 많이 받은 코드222
         function sortPhotos() {
             let gallery = document.getElementById("gallery");
-            let photos = Array.from(gallery.querySelectorAll("figure"));
-            let sortType = document.getElementById("sort").value;
+            let photos = Array.from(gallery.querySelectorAll(".photo"));    //사진 요소를 배열로 저장
+            let sortType = document.getElementById("sort").value;       //사진 정렬의 value를 가져옴 new or dlf
 
-            photos.sort(function(a, b) {
-                let dateA = getPhotoDate(a);
-                let dateB = getPhotoDate(b);
-
-                return sortType === "new" ? dateB - dateA : dateA - dateB;
+            let sorted = [...photos].sort(function(a, b) {              ///...은 전개 연산자란 문법으로 배열이나 객체의 요소를 펼친다함. 여기서는 배열을 펼친다음 새로운 배열을 만드는데 사용한 것 같음
+                if (sortType === "new") {
+                    return b.getAttribute("date").localeCompare(a.getAttribute("date"));        //최신 날짜가 먼저 오게 정렬
+                } else {    //참고한 코드에서는 if문을 중첩 사용 했지만 날짜의 빠름과 느림만 비교할 것이기 때문에 if else로 처리
+                    return a.getAttribute("date").localeCompare(b.getAttribute("date"));
+                }
             });
 
-            photos.forEach(function(photo) {
-                gallery.appendChild(photo);
+            sorted.forEach(function(photo) {        //저장된 매열을 forEach라는 배열의 요소를 하나씩 실행하는 메서드를 통해 다시 정렬
+                gallery.appendChild(photo);         //이미 이미지가 정렬되어 있으므로 해당 코드로 다시 정렬
             });
 
-            // 사진 순서를 바꾼 뒤 Masonry 배치도 다시 계산
+            // Masonry 배치 다시 계산
             if ($(gallery).data("masonry")) {
                 $(gallery).masonry("reloadItems");
                 $(gallery).masonry("layout");
             }
         }
-        
+
         // https://youtu.be/YDCCauu4lIk?si=ed57TAzAdTC5aQX3 참고 영상
         // 확대된 사진에 마우스를 움직이면 기울어지는 효과
         let photoContainer = document.querySelector(".photo-container");
@@ -326,6 +313,10 @@
     </script>
 
     <style>
+
+        footer p {
+            font-family: 'Stylish', serif;
+        }
         .photo-container {
             position: relative;
             display: inline-block;
@@ -393,7 +384,7 @@
         $(document).ready(function() {
             $("#gallery").imagesLoaded(function() {
                 $("#gallery").masonry({
-                    itemSelector: "figure",
+                    itemSelector: ".photo",     //해보니 figure.photo나 figure이나 .photo도 다 되긴함 일단 참고 코드에 맞게 일관성 유지
                     columnWidth: 270,
                     isAnimated: true
                 });
@@ -403,3 +394,5 @@
 
 </body>
 </html>
+
+<!-- poster 태그가 이미지에도 적용이 되는지 찾아보기 -->
